@@ -235,3 +235,87 @@ section {
     background-color: var(--amarelo);
     border-radius: 10px;
 }
+
+#secaoPresente h2 {
+    width: 40%;
+}
+
+.nomeDesenho {
+    color: var(--amarelo);
+    margin: 30px 0 10px 0;
+}
+
+.nomeHeroi {
+    color: var(--texto);
+    font-size: 20px;
+    margin: 0 0 20px 0;
+}
+
+#desenhosPresente ul li {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    margin: 30px 0;
+}
+
+#desenhosPresente ul li div h3 {
+    color: var(--magenta);
+    font-size: 42px;
+}
+
+#desenhosPresente ul li img {
+    height: 200px;
+}
+
+#desenhosPresente h3 {
+    margin: 0;
+}
+
+#desenhosPresente .nomeDesenho {
+    color: var(--texto);
+    font-size: 24px;
+    margin: 0;
+}
+
+#secaoFimFita {
+    background: linear-gradient(to right, var(--roxo), rgb(130, 59, 189), rgb(162, 89, 204), rgb(235, 83, 167), rgb(204, 96, 181));
+}
+
+#secaoFimFita {
+    text-align: center;
+}
+
+#fimDaFita {
+    color: var(--amarelo);
+    letter-spacing: 1px;
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0;
+}
+
+#secaoFimFita h2 {
+    color: var(--texto);
+    font-size: 84px;
+    margin: 0;
+}
+
+footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px 20px 0;
+}
+
+#footer p {
+    color: var(--texto-suave);
+    text-align: center;
+}
+
+#footer nav {
+    display: flex;
+    gap: 20px;
+}
+
+footer nav a {
+    color: var(--ciano)
+}
