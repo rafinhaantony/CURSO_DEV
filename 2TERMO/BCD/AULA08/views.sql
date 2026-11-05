@@ -109,3 +109,82 @@ GROUP BY pr.id_produto, pr.nome;
 -- Resultado: Consulta gerencial
 SELECT * FROM vw_vendas_por_produto
 ORDER BY Faturamento DESC;
+
+-- EX 7: VIEM COM LEFT JOIN - QUEREMOS TODOS OS CLIENTES INCLUSIVE QUEM NUNCA REALIZOU PEDIDOS
+CREATE VIEW vw_clientes_resumo AS
+SELECT c.id_cliente, c.nome AS cliente, COUNT(p.id_pedido) AS Quantidade_Pedidos
+FROM cliente AS c
+LEFT JOIN pedido AS p
+ON p.id_cliente = c.id_cliente
+GROUP BY c.id_cliente, c.nome;
+
+-- Resultado
+SELECT * FROM vw_clientes_resumo
+WHERE Quantidade_Pedidos = 0;
+
+-- EX 8: NOMEANDO VIEWS
+-- ALIASES TORNAM AS VIEWS MAIS CLARAS
+CREATE VIEW vw_precos_produtos AS
+SELECT id_produto, nome AS Produto, preco AS preco_atual
+FROM produto;
+
+SELECT * FROM vw_precos_produtos;
+
+-- EX 9: VISUALIZAR AS VIEWS EXISTENTES
+-- VISUALIZAR O RESULTADO DETODAS AS VIEWS CRIADAS
+SHOW FULL TABLES WHERE TABLE_TYPE = 'VIEW';
+
+-- PODEMOS CONSULTAR O CATÁLOGO
+-- QUER DIZER TODO O BD MYSQL
+SELECT TABLE_NAME FROM information_schema.VIEWS
+WHERE TABLE_SCHEMA = DATABASE();
+
+-- EX 10: VISUALIZANDO DEFINIÇÕES
+SHOW CREATE VIEW vw_produtos_categorias;
+
+-- EX 11: CREATE OR REPLACE VIEW
+CREATE OR REPLACE VIEW vw_produtos_ativos AS
+SELECT id_produto, nome, preco, id_categoria
+FROM produto
+WHERE ativo = TRUE;
+-- Obs: Irá substituir ou alterar uma view ja criada com suas informações
+
+-- EX 12: VIEW ATUALIZÁVEL
+CREATE VIEW vw_clientes_ativos AS
+SELECT id_cliente, nome, email, ativo
+FROM cliente
+WHERE ativo = TRUE;
+
+-- ATUALIZAR A TABELA CLIENTE
+UPDATE vw_clientes_ativos
+SET nome = 'Ana Francis'
+WHERE id_cliente = 2;
+
+-- EX 13: VIEW NÃO ATUALIZÁVEL
+UPDATE vw_vendas_por_produto
+SET Faturamento = 1000
+WHERE id_produto = 1
+
+-- Obs: O campo é calculado. Simplesmente não é possível receber 1000.
+
+-- EX 14: WITH CHECK OPTION - VIEW QUE MOSTRA APENAS PRODUTOS ATIVOS
+CREATE OR REPLACE VIEW vw_produtos_ativos AS
+SELECT id_produto, nome, preco, ativo, id_categoria
+FROM produto
+WHERE ativo = TRUE
+WITH CHECK OPTION;
+
+SELECT * FROM vw_produto_ativos;
+
+-- Obs: o With Check Option ajuda a impedir alterações realizadas pela view que fariam o registro
+-- Verificar se tudo o que eu pedi para ele está OK se estiver ele confirma
+
+-- EX 15: PADRÃO DEFINIÇÃO DE NOMENCLATRURA
+-- vw - views
+-- nome - complementar a tabela ou consultar que deseja realizar
+-- vw_nome_desejo
+-- vw_nome_da_finalidade
+-- vw_produtos_ativos
+
+-- APAGAR VIEWS
+DROP VIEW vw_vendas_por_produto;
