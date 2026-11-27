@@ -19,7 +19,9 @@ FROM produto;
 -- 2. FUNCTION classificar_fidelidade
 DELIMITER $$
 CREATE FUNCTION classificar_fidelidade
-(p_pontos INT)
+(
+    p_pontos INT
+)
 RETURNS varchar(20)
 DETERMINISTIC
 BEGIN
@@ -48,9 +50,9 @@ DETERMINISTIC
 BEGIN
     DECLARE v_percentual DECIMAL (5,2);
     IF p_pontos >= 500 THEN
-        SET v_percentual = 0.10;
+        SET v_percentual = 0.15;
     ELSEIF p_pontos >= 200 THEN
-        SET v_pencentual = 0.05;
+        SET v_pencentual = 0.13;
     ELSE
         SET V_percentual = 0;
     END IF;
@@ -58,7 +60,27 @@ BEGIN
 END $$
 DELIMITER ;
 
--- 4. FUNCTION situacao_estoque
+SELECT calcular_desconto(200.00, 1200) AS valor_desconto;
 
+-- 4. FUNCTION situacao_estoque
+DELIMITER $$
+CREATE FUNCTION SITUACAO_ESTOQUE
+(
+    p_quantidade INT
+)
+RETURNS VARCHAR(20)
+DETERMINISTIC
+BEGIN
+    IF p_quantidade = 0 THEN
+        RETURN 'SEM ESSTOQUE';
+    ELSEIF p_quantidade <= 10 THEN
+        RETURN 'ESTOQUE BAIXO';
+    ELSE
+        RETURN 'ESTOQUE NORMAL';
+    END IF
+END $$
+DELIMITER
+
+SELECT id_produto, situacao_estoque(quantidade) AS situacao_estoque FROM estoque;
 
 -- 5. TESTAR TODAS EM SELECT
