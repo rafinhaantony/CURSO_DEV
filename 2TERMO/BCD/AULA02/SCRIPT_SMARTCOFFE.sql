@@ -1,3 +1,4 @@
+-- Active: 1794484770333@@127.0.0.1@3308@smartcoffee_procedures_rafael
 create database if not exists smartcoffe_rafael;
 use smartcoffe_rafael;
 
