@@ -3,7 +3,9 @@
 -- 1. FUNCTION calcular_total_item
 DELIMITER $$
 CREATE FUNCTION calcular_total_item
-(p_preco DECIMAL(10,2), p_quantidade INT)
+(
+    p_preco DECIMAL(10,2), p_quantidade INT
+)
 RETURNS DECIMAL(10,2)
 DETERMINISTIC
 BEGIN
