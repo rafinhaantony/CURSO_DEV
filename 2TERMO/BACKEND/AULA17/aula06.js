@@ -11,7 +11,7 @@ function carregarDados() {
     return JSON.parse(texto);
 }
 function salvarMaquinas(maquinas) {
-    fs.writeFileSync(lista, JSON.stringify(maquinas, null, 2), 'utf-8';)
+    fs.writeFileSync(lista, JSON.stringify(maquinas, null, 2), 'utf-8');
 }
 // Trecho de atualização (update) ↓
 function atualizarDados (id, novoStatus) {
