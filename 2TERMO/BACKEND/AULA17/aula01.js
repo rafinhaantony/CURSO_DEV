@@ -1,21 +1,22 @@
-const fs = require('node:fs');
-const path = require("node:path");
+const fs = require('node:fs'); // Biblioteca de ler, e escrever arquivo
+const path = require("node:path"); // Biblioteca de ler caminho
 
 const CAMINHO_ARQUIVO = path.join(__dirname, 'maquinas.json');
 
 function carregarDados() {
     try {
-        if(!fs.existsSync(CAMINHO_ARQUIVO)) {
+        if(!fs.existsSync(CAMINHO_ARQUIVO)) { // A função é executada caso o caminho_arquivo NÃO exista
             console.warn("aviso: 'maquinas.json' nao encontrado. Iniciando lista vazia.")
             return [];
         }
         const texto = fs.readFileSync(CAMINHO_ARQUIVO, 'utf-8');
 
-        if(!texto.trim()) {
+        // Se não tiver texto ela retorna um array vazio
+        if(!texto.trim()) { // trim percebe se tem algum espaço e 'corta' eles
             return [];
         }
         return JSON.parse(texto);
-    } catch (erro) {
+    } catch (erro) { // catch é a captura do erro, se houver algum erro no sistema, ao invés de quebrar o código, ele vai para o código do catch
         console.error("Erro critico ao carregar dados:", erro.message);
         return [];
     }
@@ -24,6 +25,6 @@ function carregarDados() {
 const dados = carregarDados();
 console.log("Maquinas carregadas com sucesso:", dados.length);
 
-module.exports = {
+module.exports = { // module.exports exporta as funções que quisermos do arquivo. No caso estou importando a função 'carregarDados' para ser utilizada em outros arquivos
       carregarDados
       }
