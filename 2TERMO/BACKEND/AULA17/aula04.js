@@ -20,5 +20,5 @@ const dadosIniciais = [
 salvarMaquinas(dadosIniciais);
 
 module.exports = {
-    salvarMaquinas
+      salvarMaquinas
 }
