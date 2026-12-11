@@ -33,4 +33,4 @@ function removerMaquina(id){
 // Teste
 console.log("Teste - Remover Maquina");
 removerMaquina(5); // Remove a maquina 5
-removerMaquina(999); // Tenta remover um ID inexistente
+removerMaquina(999); // Tenta remover um ID inexistente 
